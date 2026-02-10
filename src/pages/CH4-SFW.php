@@ -1,5 +1,22 @@
 <?php
-$sql = $conn_hr->query("SELECT EMPLOYEES.EMPLOYEE_ID, EMPLOYEES.JOB_ID, date_format(EMPLOYEES.HIRE_DATE, '%d-%M-%Y') AS FORMATTED_HIRE_DATE FROM EMPLOYEES WHERE EMPLOYEES.HIRE_DATE > date('2000-01-01') ORDER BY EMPLOYEES.HIRE_DATE ASC;");
+// Manual Requires for DDD Refactor
+require_once __DIR__ . '/../Domain/Employee.php';
+require_once __DIR__ . '/../Domain/EmployeeRepositoryInterface.php';
+require_once __DIR__ . '/../Infrastructure/DatabaseConnection.php';
+require_once __DIR__ . '/../Infrastructure/PDOEmployeeRepository.php';
+require_once __DIR__ . '/../Application/GetEmployeeHiringReportService.php';
+
+use App\Infrastructure\DatabaseConnection;
+use App\Infrastructure\PDOEmployeeRepository;
+use App\Application\GetEmployeeHiringReportService;
+
+// Bootstrap
+$pdo = DatabaseConnection::getHRConnection();
+$repo = new PDOEmployeeRepository($pdo);
+$service = new GetEmployeeHiringReportService($repo);
+
+// Execution
+$employees = $service->execute(new DateTime('2000-01-01'));
 ?>
 
 <h4 style="max-width: 1080px;">CH4-SFW - 15. จงแสดงคอลัมภ์ รหัสพนักงาน รหัส Job และวันเริ่มทำงานของพนักงานในแต่ละ Job และเรียงลำดับตาม วันเริ่มทำงานของพนักงานในแต่ละ Job จากน้อยไปหามาก เฉพาะพนักงานที่มีวันเริ่มทำงานในแต่ละ Job หลังวันที่ 1 มกราคม 2000</h4>
@@ -10,16 +27,14 @@ $sql = $conn_hr->query("SELECT EMPLOYEES.EMPLOYEE_ID, EMPLOYEES.JOB_ID, date_for
         <th>วันเริ่มทำงาน</th>
     </tr>
     <?php
-        $rows = $sql->fetchAll(PDO::FETCH_ASSOC);  
-        $row_count = count($rows);
-        if ($row_count <= 0) {
+        if (empty($employees)) {
             echo "<tr><td colspan='3'>ไม่มีข้อมูล</td></tr>";
         } else {
-            foreach ($rows as $row) {
+            foreach ($employees as $emp) {
                 echo "<tr>";
-                echo "<td>" . htmlspecialchars($row['EMPLOYEE_ID']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['JOB_ID']) . "</td>";
-                echo "<td>" . htmlspecialchars($row["FORMATTED_HIRE_DATE"]) . "</td>";
+                echo "<td>" . htmlspecialchars($emp->getId()) . "</td>";
+                echo "<td>" . htmlspecialchars($emp->getJobId()) . "</td>";
+                echo "<td>" . htmlspecialchars($emp->getFormattedHireDate()) . "</td>";
                 echo "</tr>";
             }
         }
