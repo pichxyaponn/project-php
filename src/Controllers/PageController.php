@@ -33,25 +33,25 @@ class PageController extends Controller
 
     public function ch6sfwgj3t1()
     {
-        // Placeholder
-         return $this->view('ch6-sfwgj-three-table-1');
+        $rows = $this->employeeModel->getEmployeesWithDeptAndLocation();
+         return $this->view('ch6-sfwgj-three-table-1', ['rows' => $rows]);
     }
 
     public function ch6sfwgj3t2()
     {
-        // Placeholder
-         return $this->view('ch6-sfwgj-three-table-2');
+        $rows = $this->employeeModel->getEmployeesWithJobAndDept();
+         return $this->view('ch6-sfwgj-three-table-2', ['rows' => $rows]);
     }
 
     public function ch6sfwgj4t1()
     {
-        // Placeholder
-         return $this->view('ch6-sfwgj-four-table-1');
+        $rows = $this->employeeModel->getEmployeesWithDeptLocCountry();
+         return $this->view('ch6-sfwgj-four-table-1', ['rows' => $rows]);
     }
 
     public function ch6sfwgj4t2()
     {
-        // Placeholder
-         return $this->view('ch6-sfwgj-four-table-2');
+        $rows = $this->employeeModel->getEmployeesWithJobDeptLoc();
+         return $this->view('ch6-sfwgj-four-table-2', ['rows' => $rows]);
     }
 }
