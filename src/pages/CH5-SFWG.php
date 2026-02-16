@@ -1,5 +1,5 @@
 <?php
-$sql = $conn_company->query("SELECT Super_ssn, COUNT(*) AS COUNTED FROM EMPLOYEE WHERE Super_ssn IS NOT NULL GROUP BY Super_ssn HAVING COUNT(*) > 3 ORDER BY 2 DESC, 1 ASC;");
+$sql = $conn_hr->query("SELECT MANAGER_ID, COUNT(*) AS COUNTED FROM EMPLOYEES WHERE MANAGER_ID IS NOT NULL GROUP BY MANAGER_ID HAVING COUNT(*) > 3 ORDER BY 2 DESC, 1 ASC;");
 ?>
 
 <h4 style="max-width: 1080px;">CH5-SFWG - 4. จงแสดงคอลัมน์ รหัสหัวหน้าพนักงาน และ จำนวนลูกน้อง เฉพาะรหัสหัวหน้าพนักงานที่มีจำนวนลูกน้องมากกว่า 3 คน พร้อมทั้งให้เรียงลำดับตามจำนวนลูกน้องจากมากไปหาน้อย ต่อด้วยรหัสหัวหน้าพนักงานจาก น้อยไปหามาก</h4>
@@ -16,7 +16,7 @@ $sql = $conn_company->query("SELECT Super_ssn, COUNT(*) AS COUNTED FROM EMPLOYEE
         } else {
             foreach ($rows as $row) {
                 echo "<tr>";
-                echo "<td>" . htmlspecialchars($row['Super_ssn']) . "</td>";
+                echo "<td>" . htmlspecialchars($row['MANAGER_ID']) . "</td>";
                 echo "<td>" . htmlspecialchars($row['COUNTED']) . "</td>";
                 echo "</tr>";
             }
